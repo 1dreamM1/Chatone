@@ -11,16 +11,16 @@ CREATE TABLE MentionEntity (
 );
 
 insertMention:
-INSERT OR REPLACE INTO MentionEntity(id, channelLogin, fromUsername, fromDisplayName, fromColor, text, timestamp, isRead)
+INSERT OR IGNORE INTO MentionEntity(id, channelLogin, fromUsername, fromDisplayName, fromColor, text, timestamp, isRead)
 VALUES (?, ?, ?, ?, ?, ?, ?, ?);
 
 getMentions:
 SELECT * FROM MentionEntity
-ORDER BY timestamp DESC
+ORDER BY timestamp DESC, channelLogin, id
 LIMIT 200;
 
 markAsRead:
-UPDATE MentionEntity SET isRead = 1 WHERE id = ?;
+UPDATE MentionEntity SET isRead = 1 WHERE channelLogin = :channelLogin AND id = :id;
 
 markAllAsRead:
 UPDATE MentionEntity SET isRead = 1;
